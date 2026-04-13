@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Memory Match</title>
+    <link href="style.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+
+    <!-- NAME SCREEN -->
+    <div class="overlay" id="nameOverlay">
+      <div class="modal">
+        <div class="modal-emoji">🧠</div>
+        <h2>Memory Match</h2>
+        <p class="modal-sub">How good is your memory?</p>
+        <input type="text" id="nameInput" placeholder="Your name..." maxlength="16" />
+        <p class="diff-label">Choose difficulty</p>
+        <div class="diff-row">
+          <button class="diff-btn active" data-diff="easy">
+            <span class="diff-icon">🌿</span>
+            <span class="diff-name">Easy</span>
+            <span class="diff-desc">60s · −1/miss</span>
+          </button>
+          <button class="diff-btn" data-diff="medium">
+            <span class="diff-icon">🔥</span>
+            <span class="diff-name">Medium</span>
+            <span class="diff-desc">40s · −2/miss</span>
+          </button>
+          <button class="diff-btn" data-diff="hard">
+            <span class="diff-icon">💀</span>
+            <span class="diff-name">Hard</span>
+            <span class="diff-desc">25s · −3/miss</span>
+          </button>
+        </div>
+        <button class="btn-primary" id="startBtn">Let's Play!</button>
+      </div>
+    </div>
+
+    <!-- ROUND CLEAR -->
+    <div class="overlay hidden" id="roundOverlay">
+      <div class="modal">
+        <div class="modal-emoji" id="roundEmoji">⭐</div>
+        <h2 id="roundTitle">Round Clear!</h2>
+        <p class="modal-sub" id="roundSub">Get ready for Round 2</p>
+        <div class="stat-grid">
+          <div class="stat-item"><span class="stat-l">Score</span><span class="stat-v" id="rstScore">0</span></div>
+          <div class="stat-item"><span class="stat-l">Time Left</span><span class="stat-v" id="rstTime">0s</span></div>
+          <div class="stat-item"><span class="stat-l">Time Bonus</span><span class="stat-v green" id="rstBonus">+0</span></div>
+        </div>
+        <div class="next-preview" id="nextPreview">
+          <span>Next →</span><span id="nextCards">10 cards</span>
+        </div>
+        <button class="btn-primary" id="nextRoundBtn">Next Round →</button>
+      </div>
+    </div>
+
+    <!-- WIN -->
+    <div class="overlay hidden" id="winOverlay">
+      <div class="modal">
+        <div class="modal-emoji">🏆</div>
+        <h2>You Won!</h2>
+        <p class="modal-sub">All rounds complete!</p>
+        <div class="stat-grid">
+          <div class="stat-item"><span class="stat-l">Final Score</span><span class="stat-v gold" id="finalScore">0</span></div>
+          <div class="stat-item"><span class="stat-l">Rounds</span><span class="stat-v" id="finalRounds">0</span></div>
+          <div class="stat-item"><span class="stat-l">All-Time Best</span><span class="stat-v" id="finalBest">0</span></div>
+        </div>
+        <button class="btn-primary" id="winAgainBtn">Play Again</button>
+      </div>
+    </div>
+
+    <!-- LOSE -->
+    <div class="overlay hidden" id="loseOverlay">
+      <div class="modal">
+        <div class="modal-emoji">😵</div>
+        <h2 id="loseTitle">Time's Up!</h2>
+        <p class="modal-sub" id="loseSub">You ran out of time</p>
+        <button class="btn-primary" id="loseAgainBtn">Try Again</button>
+      </div>
+    </div>
+
+    <!-- APP -->
+    <div class="app">
+
+      <header class="hud">
+        <div class="hud-cell">
+          <span class="hud-label">Player</span>
+          <span class="hud-val player">Player</span>
+        </div>
+        <div class="hud-center-col">
+          <div class="round-badge">
+            <span class="round-label">ROUND</span>
+            <span class="round-num">1</span>
+          </div>
+          <span class="diff-badge" id="diffBadge">🌿 Easy</span>
+        </div>
+        <div class="hud-cell right">
+          <span class="hud-label">Best</span>
+          <span class="hud-val highscore">0</span>
+        </div>
+      </header>
+
+      <div class="score-bar">
+        <div class="sb-cell">
+          <span class="sb-label">Score</span>
+          <span class="score sb-val">20</span>
+        </div>
+        <div class="sb-cell center">
+          <div class="timer-wrap">
+            <svg class="timer-ring" viewBox="0 0 52 52">
+              <circle class="ring-bg"   cx="26" cy="26" r="22"/>
+              <circle class="ring-fill" id="ringFill" cx="26" cy="26" r="22"/>
+            </svg>
+            <span class="timer-num" id="timerNum">60</span>
+          </div>
+        </div>
+        <div class="sb-cell right">
+          <span class="sb-label">Pairs</span>
+          <span class="pairs-found sb-val">0<span class="sep">/</span>4</span>
+        </div>
+      </div>
+
+      <div class="progress-outer">
+        <div class="progress-inner"></div>
+        <span class="progress-label" id="progressLabel">Round 1 · 4 pairs</span>
+      </div>
+
+      <main class="game-board" id="gameBoard"></main>
+
+      <footer class="app-footer">
+        <button class="btn-ghost again">↺ Restart</button>
+        <p class="copyright">Memory Match &copy; 2026</p>
+      </footer>
+
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
